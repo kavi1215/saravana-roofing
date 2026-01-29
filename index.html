@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+
+    <style>
+        body {
+            font-family: Georgia, 'Times New Roman', Times, serif, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #a0d6f7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 420px;
+            margin-bottom: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 30px;
+            background: white;
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #8ebdfa;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* ===== CALCULATOR ===== */
+        .calculator {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .calculator h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .calculator label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .calculator input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .calculator button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .calculator button:hover {
+            background: #1558b0;
+        }
+
+        #result {
+            margin-top: 20px;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #91bffa;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="Logo.jpeg" alt="Saravana Roofing Logo" class="logo">
+    <h1>Saravana Roofing and Metals</h1>
+    <p>Quality Roofing & Metal Solutions in Tamil Nadu</p>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Projects</a>
+        <a href="#calculator">Pricing</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        Saravana Roofing and Metals provides high-quality roofing and metal sheet
+        solutions for homes, factories, and commercial buildings.
+        We are committed to quality, durability, and customer satisfaction.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <ul>
+        <li>Roofing Sheets</li>
+        <li>Metal Sheets</li>
+        <li>Industrial Roofing</li>
+        <li>Colour Sheet Roofing</li>
+        <li>Custom Metal Works</li>
+    </ul>
+</section>
+
+<section id="gallery">
+    <h2>Our Roofing Projects</h2>
+    <div class="gallery">
+        <img src="images/roof1.jpg" alt="Roofing Work">
+        <img src="images/roof2.jpg" alt="Metal Roofing">
+        <img src="images/roof3.jpg" alt="Industrial Roofing">
+    </div>
+</section>
+
+<section id="calculator" class="calculator">
+    <h2>Roofing Price Calculator</h2>
+
+    <label>Roof Length (ft)</label>
+    <input type="number" id="length" placeholder="Eg: 40">
+
+    <label>Roof Width (ft)</label>
+    <input type="number" id="width" placeholder="Eg: 30">
+
+    <label>Waste (%)</label>
+    <input type="number" id="waste" value="10">
+
+    <label>Rate per sq.ft (₹)</label>
+    <input type="number" id="rate" placeholder="Eg: 220">
+
+    <label>GST (%)</label>
+    <input type="number" id="gst" value="18">
+
+    <button onclick="calculatePrice()">Calculate Price</button>
+
+    <div id="result"></div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p><b>Phone:</b> 9XXXXXXXXX</p>
+    <p><b>Location:</b> Tamil Nadu, India</p>
+</section>
+
+<footer>
+    <p>© 2026 Saravana Roofing and Metals. All rights reserved.</p>
+</footer>
+
+<script>
+function calculatePrice() {
+    let length = Number(document.getElementById("length").value);
+    let width = Number(document.getElementById("width").value);
+    let waste = Number(document.getElementById("waste").value);
+    let rate = Number(document.getElementById("rate").value);
+    let gst = Number(document.getElementById("gst").value);
+
+    if (!length || !width || !rate) {
+        document.getElementById("result").innerHTML =
+            "<b>Please fill Length, Width, and Rate.</b>";
+        return;
+    }
+
+    let area = length * width;
+    let totalArea = area + (area * waste / 100);
+    let baseAmount = totalArea * rate;
+    let gstAmount = baseAmount * gst / 100;
+    let finalAmount = baseAmount + gstAmount;
+
+    document.getElementById("result").innerHTML = `
+        <b>Roof Area:</b> ${area.toFixed(2)} sq.ft<br>
+        <b>Total Area (with waste):</b> ${totalArea.toFixed(2)} sq.ft<br>
+        <b>Base Amount:</b> ₹${baseAmount.toFixed(2)}<br>
+        <b>GST (${gst}%):</b> ₹${gstAmount.toFixed(2)}<br>
+        <hr>
+        <b>Total Price:</b> ₹${finalAmount.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
